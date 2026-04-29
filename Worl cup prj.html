@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA World Cup 2026 — The Ultimate Fan Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #FFD700;
+  --gold2: #FFA500;
+  --red: #C8102E;
+  --blue: #003087;
+  --green: #009A44;
+  --dark: #0a0a0f;
+  --dark2: #111118;
+  --dark3: #1a1a24;
+  --dark4: #22222f;
+  --pitch: #1a3a1a;
+  --white: #f5f5f0;
+  --muted: #8888aa;
+  --card-bg: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--dark);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark2); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ---- NAV ---- */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 0 2rem; height: 64px;
+  background: rgba(10,10,15,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,215,0,0.15);
+  transition: all 0.3s;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #FFD700, #FF8C00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-links { display:flex; gap:1.5rem; list-style:none; }
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size:0.82rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-right { display:flex; gap:1rem; align-items:center; }
+.mode-btn {
+  background: none; border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white); padding:6px 14px; border-radius:20px;
+  cursor:pointer; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase;
+  transition: all 0.2s;
+}
+.mode-btn:hover { border-color: var(--gold); color:var(--gold); }
+
+/* ---- HERO ---- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 100%, #1a3a1a 0%, #0a0a0f 60%);
+}
+.hero-pitch {
+  position: absolute;
+  bottom:0; left:0; right:0;
+  height:45%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(26,58,26,0.6) 0px,
+    rgba(26,58,26,0.6) 40px,
+    rgba(20,48,20,0.6) 40px,
+    rgba(20,48,20,0.6) 80px
+  );
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+}
+.hero-lights {
+  position: absolute;
+  top:0; left:0; right:0; bottom:0;
+  background:
+    radial-gradient(ellipse 300px 400px at 10% 0%, rgba(255,215,0,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 300px 400px at 90% 0%, rgba(255,215,0,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 200px 300px at 50% 0%, rgba(255,140,0,0.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+  padding: 6rem 2rem 4rem;
+}
+.hero-year {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(6rem, 18vw, 18rem);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,215,0,0.2);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.hero-badge {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(255,215,0,0.4);
+  padding: 6px 20px;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+.hero-title span {
+  background: linear-gradient(135deg, #FFD700 0%, #FF8C00 50%, #FFD700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin: 1rem 0 2.5rem;
+}
+.hero-flags {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.hero-flag {
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+  transition: transform 0.2s;
+  cursor: default;
+}
+.hero-flag:hover { transform: scale(1.2); }
+
+/* ---- COUNTDOWN ---- */
+.countdown-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.countdown-unit {
+  text-align: center;
+  min-width: 80px;
+  padding: 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+.countdown-unit::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(255,215,0,0.05), transparent);
+  pointer-events:none;
+}
+.countdown-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+.countdown-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.countdown-sep {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: var(--gold);
+  opacity: 0.4;
+  align-self: center;
+  animation: blink 1s infinite;
+}
+@keyframes blink { 0%,100%{opacity:0.4} 50%{opacity:0.1} }
+.scroll-hint {
+  position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color: rgba(255,255,255,0.4); font-size:0.7rem; letter-spacing:0.15em;
+  text-transform:uppercase;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+.scroll-arrow {
+  width:24px; height:24px;
+  border-right:2px solid var(--gold);
+  border-bottom:2px solid var(--gold);
+  transform:rotate(45deg);
+  opacity:0.5;
+}
+
+/* ---- SECTIONS ---- */
+section { padding: 6rem 2rem; }
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.section-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  color: var(--white);
+}
+.section-title span { color: var(--gold); }
+
+/* ---- CAROUSEL ---- */
+.carousel-section { background: var(--dark2); overflow:hidden; }
+.carousel-wrapper {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.carousel-slide {
+  min-width: 100%;
+  position: relative;
+  height: 70vh;
+  min-height: 420px;
+  overflow: hidden;
+}
+.carousel-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5);
+  transition: transform 6s ease;
+}
+.carousel-slide.active .carousel-img { transform: scale(1.05); }
+.carousel-overlay {
+  position: absolute; inset:0;
+  background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+  display:flex; align-items:flex-end;
+  padding: 3rem 4rem;
+}
+.carousel-content { max-width: 600px; }
+.carousel-year {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.carousel-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 0.95;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+  margin-bottom: 1rem;
+}
+.carousel-caption {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+  font-weight: 300;
+}
+.carousel-tag {
+  display:inline-block;
+  margin-top: 1rem;
+  font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase;
+  padding: 4px 14px;
+  border-radius:20px;
+  font-weight:600;
+}
+.carousel-tag.moment { background:rgba(200,16,46,0.3); border:1px solid rgba(200,16,46,0.6); color:#ff6b7a; }
+.carousel-tag.goal { background:rgba(0,154,68,0.3); border:1px solid rgba(0,154,68,0.6); color:#4dff8f; }
+.carousel-tag.trophy { background:rgba(255,215,0,0.2); border:1px solid rgba(255,215,0,0.5); color:var(--gold); }
+.carousel-tag.heartbreak { background:rgba(100,100,200,0.2); border:1px solid rgba(100,100,200,0.5); color:#aaaaff; }
+.carousel-controls {
+  display:flex; align-items:center; justify-content:center;
+  gap: 1rem; margin-top: 2rem;
+}
+.carousel-btn {
+  width:44px; height:44px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  color:var(--white);
+  cursor:pointer;
+  font-size:1.2rem;
+  display:flex; align-items:center; justify-content:center;
+  transition: all 0.2s;
+}
+.carousel-btn:hover { background:var(--gold); color:var(--dark); border-color:var(--gold); }
+.carousel-dots { display:flex; gap:6px; align-items:center; }
+.dot {
+  width:6px; height:6px; border-radius:50%;
+  background: rgba(255,255,255,0.3);
+  cursor:pointer; transition:all 0.3s;
+}
+.dot.active { background:var(--gold); width:24px; border-radius:3px; }
+
+/* ---- MOMENTS GRID ---- */
+.moments-section { background: var(--dark3); }
+.moments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.moment-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+.moment-card:hover { transform: translateY(-6px); border-color: rgba(255,215,0,0.3); }
+.moment-img-wrap {
+  height:200px; overflow:hidden; position:relative;
+  background: var(--dark4);
+  display:flex; align-items:center; justify-content:center;
+}
+.moment-emoji { font-size:4rem; }
+.moment-img-overlay {
+  position:absolute; inset:0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.7));
+}
+.moment-body { padding: 1.25rem; }
+.moment-category {
+  font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase;
+  font-weight:700; margin-bottom:0.5rem;
+}
+.moment-category.goal-cat { color: #4dff8f; }
+.moment-category.heartbreak-cat { color: #aaaaff; }
+.moment-category.fan-cat { color: var(--gold); }
+.moment-category.iconic-cat { color: #ff9f7a; }
+.moment-title {
+  font-family:'Barlow Condensed', sans-serif;
+  font-size:1.2rem; font-weight:700; line-height:1.2;
+  margin-bottom: 0.5rem;
+}
+.moment-desc { font-size:0.85rem; color:var(--muted); line-height:1.5; }
+.moment-year-badge {
+  position:absolute; top:1rem; right:1rem;
+  background:rgba(0,0,0,0.7); backdrop-filter:blur(10px);
+  border:1px solid rgba(255,215,0,0.3);
+  color:var(--gold);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1rem; letter-spacing:0.1em;
+  padding:4px 10px; border-radius:8px;
+}
+
+/* ---- MATCHES ---- */
+.matches-section { background: var(--dark); }
+.matches-filter {
+  display:flex; gap:0.75rem; flex-wrap:wrap;
+  justify-content:center; margin-bottom:3rem;
+}
+.filter-btn {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.7);
+  padding:8px 20px; border-radius:24px;
+  cursor:pointer; font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase;
+  font-weight:600; transition:all 0.2s;
+}
+.filter-btn:hover,.filter-btn.active {
+  background:rgba(255,215,0,0.15);
+  border-color:rgba(255,215,0,0.5);
+  color:var(--gold);
+}
+.group-header {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem; letter-spacing:0.1em;
+  color:var(--gold);
+  padding:0.5rem 0;
+  border-bottom:1px solid rgba(255,215,0,0.2);
+  margin: 2rem 0 1rem;
+  display:flex; align-items:center; gap:1rem;
+}
+.group-header::before {
+  content:''; display:block;
+  width:4px; height:1.2em;
+  background:var(--gold);
+  border-radius:2px;
+}
+.matches-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap:1rem;
+  max-width:1400px; margin:0 auto;
+}
+.match-card {
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:14px;
+  padding:1.25rem;
+  cursor:pointer;
+  transition:all 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+.match-card::before {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0;
+  width:3px;
+  background:var(--card-border);
+  transition:background 0.3s;
+}
+.match-card:hover { border-color:rgba(255,215,0,0.25); transform:translateY(-2px); }
+.match-card:hover::before { background:var(--gold); }
+.match-card.live::before { background:#ff3a3a; animation:pulse-border 1s infinite; }
+@keyframes pulse-border { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.match-header {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:1rem;
+}
+.match-date-info { font-size:0.72rem; color:var(--muted); letter-spacing:0.05em; }
+.match-status {
+  font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase;
+  font-weight:700; padding:3px 10px; border-radius:10px;
+}
+.status-upcoming { background:rgba(255,215,0,0.1); color:var(--gold); border:1px solid rgba(255,215,0,0.3); }
+.status-live { background:rgba(255,58,58,0.15); color:#ff6b6b; border:1px solid rgba(255,58,58,0.4); animation:pulse-status 1.5s infinite; }
+@keyframes pulse-status { 0%,100%{opacity:1} 50%{opacity:0.6} }
+.status-final { background:rgba(100,100,120,0.2); color:var(--muted); border:1px solid rgba(100,100,120,0.3); }
+.match-teams {
+  display:grid; grid-template-columns:1fr auto 1fr;
+  align-items:center; gap:1rem;
+}
+.team-side { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.team-side.away { }
+.team-flag { font-size:2.2rem; line-height:1; }
+.team-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; font-weight:700;
+  letter-spacing:0.08em; text-transform:uppercase;
+  text-align:center; color:var(--white);
+}
+.match-score-area {
+  display:flex; flex-direction:column; align-items:center;
+}
+.score-display {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem; letter-spacing:0.08em;
+  color:var(--white); line-height:1;
+}
+.score-vs {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.8rem; color:var(--muted);
+  letter-spacing:0.1em; text-transform:uppercase;
+}
+.match-footer {
+  margin-top:1rem; padding-top:0.75rem;
+  border-top:1px solid var(--card-border);
+  display:flex; align-items:center; gap:0.5rem;
+  font-size:0.75rem; color:var(--muted);
+}
+.stadium-icon { font-size:0.85rem; }
+
+/* ---- STADIUMS ---- */
+.stadiums-section { background:var(--dark2); }
+.cities-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap:1.5rem;
+  max-width:1400px; margin:0 auto;
+}
+.city-card {
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:18px;
+  overflow:hidden;
+  transition:all 0.3s;
+  cursor:pointer;
+}
+.city-card:hover { transform:translateY(-4px); border-color:rgba(255,215,0,0.3); }
+.city-hero {
+  height:180px;
+  background:var(--dark4);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.city-emoji { font-size:5rem; filter:drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
+.city-country-flag {
+  position:absolute; top:1rem; right:1rem;
+  font-size:1.5rem;
+}
+.city-body { padding:1.25rem; }
+.city-name {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem; letter-spacing:0.05em;
+  color:var(--white); margin-bottom:0.25rem;
+}
+.city-country { font-size:0.75rem; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.75rem; }
+.city-stadiums { font-size:0.82rem; color:var(--muted); margin-bottom:0.75rem; line-height:1.5; }
+.city-matches-count {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.25);
+  color:var(--gold); padding:4px 12px; border-radius:20px;
+  font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+}
+
+/* ---- MUSIC ---- */
+.music-section { background:var(--dark3); }
+.music-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap:1.25rem;
+  max-width:1400px; margin:0 auto;
+}
+.music-card {
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:16px;
+  padding:1.25rem;
+  display:flex; flex-direction:column; gap:1rem;
+  transition:all 0.3s; cursor:pointer;
+  position:relative; overflow:hidden;
+}
+.music-card:hover { border-color:rgba(255,215,0,0.3); transform:translateY(-3px); }
+.music-card.playing { border-color:var(--gold); background:rgba(255,215,0,0.06); }
+.music-album {
+  width:100%; aspect-ratio:1;
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:3.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.music-vinyl {
+  position:absolute;
+  width:80%; height:80%;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,0.1);
+  display:flex; align-items:center; justify-content:center;
+  transition:transform 1s linear;
+}
+.music-card.playing .music-vinyl { animation:spin 3s linear infinite; }
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.music-info {}
+.music-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.1rem; font-weight:700; margin-bottom:0.25rem;
+}
+.music-artist { font-size:0.82rem; color:var(--muted); margin-bottom:0.25rem; }
+.music-year { font-size:0.7rem; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; }
+.music-controls {
+  display:flex; gap:0.5rem; align-items:center;
+}
+.play-btn {
+  width:40px; height:40px; border-radius:50%;
+  background:var(--gold); color:var(--dark);
+  border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.85rem; transition:all 0.2s;
+  flex-shrink:0;
+}
+.play-btn:hover { transform:scale(1.1); background:#FFE44D; }
+.music-progress { flex:1; }
+.progress-bar {
+  width:100%; height:3px;
+  background:rgba(255,255,255,0.1);
+  border-radius:2px; overflow:hidden;
+  cursor:pointer;
+}
+.progress-fill {
+  height:100%; background:var(--gold);
+  border-radius:2px; width:0%;
+  transition:width 0.5s linear;
+}
+.music-time { font-size:0.7rem; color:var(--muted); margin-top:4px; }
+.now-playing-bar {
+  position:fixed; bottom:0; left:0; right:0; z-index:500;
+  background:rgba(10,10,15,0.95);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,215,0,0.2);
+  padding:0.75rem 2rem;
+  display:none; align-items:center; gap:1rem;
+  transform:translateY(100%);
+  transition:transform 0.3s;
+}
+.now-playing-bar.active { display:flex; transform:translateY(0); }
+.np-info { flex:1; }
+.np-title { font-weight:700; font-size:0.9rem; }
+.np-artist { font-size:0.75rem; color:var(--muted); }
+.np-controls { display:flex; gap:0.75rem; align-items:center; }
+.np-btn {
+  background:none; border:none; color:var(--white);
+  cursor:pointer; font-size:1.1rem; padding:6px;
+  opacity:0.8; transition:opacity 0.2s;
+}
+.np-btn:hover { opacity:1; }
+.np-btn.play-main {
+  width:36px; height:36px; border-radius:50%;
+  background:var(--gold); color:var(--dark);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.85rem; opacity:1;
+}
+
+/* ---- TIMELINE ---- */
+.timeline-section { background:var(--dark); overflow:hidden; }
+.timeline {
+  position:relative;
+  max-width:900px; margin:0 auto;
+  padding:0 1rem;
+}
+.timeline::before {
+  content:'';
+  position:absolute;
+  left:50%; transform:translateX(-50%);
+  top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+.timeline-item {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:2rem;
+  margin-bottom:3rem;
+  opacity:0; transform:translateY(30px);
+  transition:all 0.6s;
+}
+.timeline-item.visible { opacity:1; transform:translateY(0); }
+.timeline-item:nth-child(even) .timeline-left { order:3; text-align:left; }
+.timeline-item:nth-child(even) .timeline-right { order:1; text-align:right; }
+.timeline-left, .timeline-right {
+  padding:0.5rem 0;
+}
+.timeline-center {
+  display:flex; flex-direction:column; align-items:center;
+  position:relative; z-index:1;
+}
+.timeline-dot {
+  width:44px; height:44px; border-radius:50%;
+  background:var(--dark2);
+  border:2px solid var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem;
+  flex-shrink:0;
+  box-shadow:0 0 20px rgba(255,215,0,0.2);
+}
+.timeline-year {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem; color:var(--gold);
+  letter-spacing:0.05em;
+}
+.timeline-country {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; color:var(--muted);
+  letter-spacing:0.1em; text-transform:uppercase;
+}
+.timeline-winner {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.1rem; font-weight:700;
+  color:var(--white); margin-bottom:0.25rem;
+}
+.timeline-fact { font-size:0.8rem; color:var(--muted); line-height:1.5; }
+
+/* ---- FAN ZONE ---- */
+.fanzone-section { background:var(--dark2); }
+.fanzone-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  gap:1.5rem;
+  max-width:1200px; margin:0 auto;
+}
+.fanzone-card {
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:16px;
+  padding:2rem;
+  transition:all 0.3s;
+  position:relative; overflow:hidden;
+}
+.fanzone-card:hover { transform:translateY(-4px); }
+.fanzone-icon { font-size:2.5rem; margin-bottom:1rem; }
+.fanzone-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.4rem; font-weight:700; margin-bottom:0.75rem;
+}
+.fanzone-body { font-size:0.875rem; color:var(--muted); line-height:1.7; }
+.fanzone-card::before {
+  content:'';
+  position:absolute; inset:-1px;
+  border-radius:17px;
+  background:linear-gradient(135deg, rgba(255,215,0,0.1) 0%, transparent 50%);
+  opacity:0; transition:opacity 0.3s;
+  pointer-events:none;
+}
+.fanzone-card:hover::before { opacity:1; }
+
+/* ---- PREDICTIONS ---- */
+.predictions-section { background:var(--dark3); }
+.prediction-game {
+  max-width:800px; margin:0 auto;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:20px;
+  padding:2.5rem;
+}
+.prediction-match {
+  display:grid; grid-template-columns:1fr auto 1fr;
+  align-items:center; gap:2rem;
+  margin-bottom:2rem;
+}
+.pred-team { text-align:center; }
+.pred-flag { font-size:3rem; margin-bottom:0.5rem; }
+.pred-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.2rem; font-weight:700;
+  letter-spacing:0.08em; text-transform:uppercase;
+}
+.pred-vs {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.5rem; color:var(--muted);
+  letter-spacing:0.05em;
+}
+.prediction-input-row {
+  display:flex; gap:1rem; align-items:center;
+  justify-content:center; margin-bottom:1.5rem;
+}
+.score-input {
+  width:64px; height:64px;
+  background:rgba(255,255,255,0.06);
+  border:2px solid rgba(255,215,0,0.3);
+  border-radius:12px;
+  color:var(--white); font-family:'Bebas Neue',sans-serif;
+  font-size:2rem; text-align:center;
+  outline:none; transition:all 0.2s;
+}
+.score-input:focus { border-color:var(--gold); background:rgba(255,215,0,0.08); }
+.score-dash {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.5rem; color:var(--muted);
+}
+.predict-btn {
+  display:block; width:100%;
+  background:linear-gradient(135deg, #FFD700, #FF8C00);
+  color:var(--dark);
+  border:none; padding:1rem;
+  border-radius:12px; cursor:pointer;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.2rem; letter-spacing:0.15em;
+  transition:all 0.2s; margin-top:0.5rem;
+}
+.predict-btn:hover { opacity:0.9; transform:translateY(-1px); }
+.leaderboard {
+  margin-top:2rem;
+  border-top:1px solid var(--card-border);
+  padding-top:1.5rem;
+}
+.lb-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem; font-weight:700;
+  letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:1rem;
+}
+.lb-row {
+  display:flex; align-items:center; gap:1rem;
+  padding:0.6rem 0;
+  border-bottom:1px solid var(--card-border);
+  font-size:0.875rem;
+}
+.lb-rank {
+  width:24px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.2rem; color:var(--muted);
+}
+.lb-rank.gold-rank { color:var(--gold); }
+.lb-user { flex:1; font-weight:600; }
+.lb-points { color:var(--gold); font-weight:700; }
+
+/* ---- FOOTER ---- */
+footer {
+  background:var(--dark2);
+  border-top:1px solid rgba(255,215,0,0.1);
+  padding:3rem 2rem;
+  text-align:center;
+}
+.footer-logo {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.5rem; letter-spacing:0.1em;
+  background:linear-gradient(135deg, #FFD700, #FF8C00);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:1rem;
+}
+.footer-text { font-size:0.8rem; color:var(--muted); line-height:1.8; }
+.footer-social { display:flex; gap:1rem; justify-content:center; margin:1.5rem 0; }
+.social-btn {
+  width:40px; height:40px; border-radius:50%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; cursor:pointer; transition:all 0.2s;
+  text-decoration:none; color:var(--white);
+}
+.social-btn:hover { background:rgba(255,215,0,0.15); border-color:rgba(255,215,0,0.4); }
+
+/* ---- MODAL ---- */
+.modal-overlay {
+  position:fixed; inset:0; z-index:2000;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);
+  display:none; align-items:center; justify-content:center;
+  padding:1rem;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:var(--dark2);
+  border:1px solid rgba(255,215,0,0.2);
+  border-radius:20px;
+  padding:2rem;
+  max-width:580px; width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+  position:relative;
+}
+.modal-close {
+  position:absolute; top:1rem; right:1rem;
+  background:rgba(255,255,255,0.08);
+  border:none; color:var(--white);
+  width:32px; height:32px; border-radius:50%;
+  cursor:pointer; font-size:1rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.modal-title {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem; letter-spacing:0.05em;
+  color:var(--gold); margin-bottom:1.5rem;
+}
+.modal-teams {
+  display:flex; align-items:center; justify-content:center;
+  gap:2rem; margin-bottom:1.5rem;
+}
+.modal-team { text-align:center; }
+.modal-flag { font-size:3rem; margin-bottom:0.5rem; }
+.modal-tname {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;
+}
+.modal-score {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.5rem; color:var(--white); letter-spacing:0.05em;
+}
+.modal-info-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1rem; margin-top:1.5rem;
+}
+.modal-info-item {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:10px; padding:1rem;
+}
+.modal-info-label { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:0.25rem; }
+.modal-info-value { font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; font-weight:700; }
+.confetti-container {
+  position:fixed; inset:0; pointer-events:none; z-index:9999;
+  overflow:hidden;
+}
+.confetti-piece {
+  position:absolute; top:-10px;
+  width:8px; height:8px;
+  animation:confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  0%{transform:translateY(0) rotate(0deg); opacity:1}
+  100%{transform:translateY(100vh) rotate(720deg); opacity:0}
+}
+
+/* ---- LIVE TICKER ---- */
+.live-ticker {
+  background:rgba(200,16,46,0.1);
+  border-bottom:1px solid rgba(200,16,46,0.3);
+  border-top:1px solid rgba(200,16,46,0.3);
+  padding:10px 0; overflow:hidden;
+  position:relative;
+}
+.live-ticker::before {
+  content:'🔴 LIVE';
+  position:absolute; left:1.5rem; top:50%; transform:translateY(-50%);
+  font-size:0.65rem; font-weight:800; letter-spacing:0.2em;
+  color:#ff4444; z-index:2;
+  background:var(--dark);
+  padding:0 10px;
+}
+.ticker-track {
+  display:flex; gap:4rem;
+  animation:ticker 30s linear infinite;
+  white-space:nowrap;
+  padding-left:150px;
+}
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.875rem; font-weight:600;
+  letter-spacing:0.05em;
+}
+.ticker-sep { color:var(--gold); margin:0 1rem; }
+
+/* ---- LIGHT MODE ---- */
+body.light-mode {
+  --dark:#f0f0ea;
+  --dark2:#e5e5df;
+  --dark3:#dcdcd5;
+  --dark4:#d0d0ca;
+  --white:#1a1a2e;
+  --muted:#555570;
+  --card-bg:rgba(0,0,0,0.04);
+  --card-border:rgba(0,0,0,0.1);
+}
+body.light-mode .hero {
+  background:radial-gradient(ellipse at 50% 100%, #2a5a2a 0%, #d5d5cc 60%);
+}
+body.light-mode .nav-logo {
+  background:linear-gradient(135deg, #B8860B, #8B4513);
+  -webkit-background-clip:text; background-clip:text;
+}
+body.light-mode .now-playing-bar {
+  background:rgba(245,245,240,0.95);
+  border-color:rgba(180,140,0,0.3);
+}
+
+/* ---- PARTICLES / STARS ---- */
+.hero-stars {
+  position:absolute; inset:0; pointer-events:none;
+  overflow:hidden;
+}
+.star {
+  position:absolute;
+  width:2px; height:2px;
+  background:rgba(255,215,0,0.6);
+  border-radius:50%;
+  animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle { 0%{opacity:0.2; transform:scale(1)} 100%{opacity:0.8; transform:scale(1.5)} }
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:768px) {
+  nav { padding:0 1rem; }
+  .nav-links { display:none; }
+  .timeline::before { left:30px; }
+  .timeline-item { grid-template-columns:60px 1fr; }
+  .timeline-item:nth-child(even) .timeline-left { order:unset; }
+  .timeline-item:nth-child(even) .timeline-right { order:unset; }
+  .timeline-right { display:none; }
+  .timeline-item:nth-child(even) .timeline-left { text-align:left; }
+  section { padding:4rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">⚽ WC2026</div>
+  <ul class="nav-links">
+    <li><a href="#matches">Matches</a></li>
+    <li><a href="#moments">Moments</a></li>
+    <li><a href="#stadiums">Cities</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#timeline">History</a></li>
+    <li><a href="#fanzone">Fan Zone</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="mode-btn" onclick="toggleMode()">☀️ Light</button>
+  </div>
+</nav>
+
+<!-- LIVE TICKER -->
+<div class="live-ticker" style="margin-top:64px">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item">🇦🇷 Argentina — Defending Champions <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🏟️ 16 Host Cities across USA, Canada & Mexico <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">⚽ 48 Teams • 104 Matches <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">📅 June 11 – July 19, 2026 <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🌎 First ever 3-country World Cup <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🏆 Record $1 Billion prize pool <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🇦🇷 Argentina — Defending Champions <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🏟️ 16 Host Cities across USA, Canada & Mexico <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">⚽ 48 Teams • 104 Matches <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">📅 June 11 – July 19, 2026 <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🌎 First ever 3-country World Cup <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🏆 Record $1 Billion prize pool <span class="ticker-sep">|</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pitch"></div>
+  <div class="hero-lights"></div>
+  <div class="hero-stars" id="heroStars"></div>
+  <div class="hero-year" id="heroYearBg">2026</div>
+  <div class="hero-content">
+    <div class="hero-badge">🌍 USA · Canada · Mexico</div>
+    <h1 class="hero-title">FIFA<br><span>World Cup</span><br>2026</h1>
+    <p class="hero-sub">June 11 — July 19, 2026</p>
+    <div class="hero-flags">
+      <span class="hero-flag">🇺🇸</span>
+      <span class="hero-flag">🇨🇦</span>
+      <span class="hero-flag">🇲🇽</span>
+      <span class="hero-flag">🇦🇷</span>
+      <span class="hero-flag">🇫🇷</span>
+      <span class="hero-flag">🇧🇷</span>
+      <span class="hero-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+      <span class="hero-flag">🇩🇪</span>
+      <span class="hero-flag">🇵🇹</span>
+      <span class="hero-flag">🇪🇸</span>
+      <span class="hero-flag">🇳🇱</span>
+      <span class="hero-flag">🇯🇵</span>
+    </div>
+    <div class="countdown-container" id="countdown">
+      <div class="countdown-unit"><div class="countdown-number" id="cd-days">000</div><div class="countdown-label">Days</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit"><div class="countdown-number" id="cd-hours">00</div><div class="countdown-label">Hours</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit"><div class="countdown-number" id="cd-mins">00</div><div class="countdown-label">Minutes</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit"><div class="countdown-number" id="cd-secs">00</div><div class="countdown-label">Seconds</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-arrow"></div>Scroll to explore</div>
+</section>
+
+<!-- HISTORY CAROUSEL -->
+<section class="carousel-section" id="carousel">
+  <div class="section-header" style="padding:4rem 2rem 2rem">
+    <p class="section-eyebrow">World Cup History</p>
+    <h2 class="section-title">Iconic <span>Moments</span></h2>
+  </div>
+  <div class="carousel-wrapper">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- Slide 1 -->
+      <div class="carousel-slide active">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a3a,#0d2a0d);display:flex;align-items:center;justify-content:center;font-size:12rem;filter:brightness(0.4)">🏆</div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <div class="carousel-year">QATAR 2022</div>
+            <h3 class="carousel-headline">Messi Lifts the World Cup</h3>
+            <p class="carousel-caption">After four World Cups and a career defined by this singular quest, Lionel Messi finally held the trophy aloft in Lusail, completing football's greatest story. Argentina beat France in a penalty shootout in one of the greatest finals ever played.</p>
+            <span class="carousel-tag trophy">🏆 Trophy Moment</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-slide">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a1a0a,#1a0a0a);display:flex;align-items:center;justify-content:center;font-size:12rem;filter:brightness(0.4)">⚽</div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <div class="carousel-year">RUSSIA 2018</div>
+            <h3 class="carousel-headline">Mbappé's Teenage Brilliance</h3>
+            <p class="carousel-caption">At just 19 years old, Kylian Mbappé became only the second teenager after Pelé to score in a World Cup Final. France's 4-2 victory over Croatia announced a new era in world football with Mbappé as its crown prince.</p>
+            <span class="carousel-tag goal">⚽ Stunning Goal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-slide">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a2a0a,#0a1a2a);display:flex;align-items:center;justify-content:center;font-size:12rem;filter:brightness(0.4)">😭</div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <div class="carousel-year">BRAZIL 2014</div>
+            <h3 class="carousel-headline">The Mineirão Massacre — 7-1</h3>
+            <p class="carousel-caption">Brazil vs Germany. The host nation destroyed on home soil. 7-1. A football catastrophe that became known as the "Mineirazo." Germany swept aside Brazil in a brutally efficient 90 minutes that left a nation in tears.</p>
+            <span class="carousel-tag heartbreak">💔 Heartbreak</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="carousel-slide">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a2a1a,#2a1a2a);display:flex;align-items:center;justify-content:center;font-size:12rem;filter:brightness(0.4)">🎯</div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <div class="carousel-year">SOUTH AFRICA 2010</div>
+            <h3 class="carousel-headline">Iniesta's Extra-Time Winner</h3>
+            <p class="carousel-caption">In the 116th minute, Andrés Iniesta latched onto a cross in the box and drove the ball home to give Spain their first-ever World Cup title. The celebration — shirt off, pointing to heaven for his late friend Dani Jarque — became football's most emotional image.</p>
+            <span class="carousel-tag trophy">🏆 Trophy Moment</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5 -->
+      <div class="carousel-slide">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a1a2a,#1a0a1a);display:flex;align-items:center;justify-content:center;font-size:12rem;filter:brightness(0.4)">🤯</div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <div class="carousel-year">GERMANY 2006</div>
+            <h3 class="carousel-headline">Zidane's Headbutt Heard Around the World</h3>
+            <p class="carousel-caption">World Cup Final. Extra time. Zinedine Zidane, France's talisman, headbutted Marco Materazzi in the chest after a verbal altercation. The red card ended his legendary career in the most dramatic fashion imaginable.</p>
+            <span class="carousel-tag moment">🎭 Iconic Moment</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6 -->
+      <div class="carousel-slide">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a1a0a,#0a2a1a);display:flex;align-items:center;justify-content:center;font-size:12rem;filter:brightness(0.4)">🌟</div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <div class="carousel-year">ITALY 1990</div>
+            <h3 class="carousel-headline">Schillaci's Unforgettable Eyes</h3>
+            <p class="carousel-caption">Salvatore Schillaci burst from nowhere to claim the Golden Boot, his wild-eyed celebrations capturing Italy's passion. Italia '90 was the tournament of drama, tears, Nessun Dorma, and the most memorable atmosphere in World Cup history.</p>
+            <span class="carousel-tag goal">⚽ Golden Boot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7 -->
+      <div class="carousel-slide">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a0a2a,#2a1a0a);display:flex;align-items:center;justify-content:center;font-size:12rem;filter:brightness(0.4)">👋</div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <div class="carousel-year">MEXICO 1986</div>
+            <h3 class="carousel-headline">The Hand of God & Goal of the Century</h3>
+            <p class="carousel-caption">Diego Maradona scored twice against England in the same match — one with his hand, one with his feet dancing past five defenders in a 60-yard run. The latter was voted the Goal of the Century. Maradona at his divine and controversial best.</p>
+            <span class="carousel-tag goal">⚽ Goal of the Century</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8 -->
+      <div class="carousel-slide">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a2a2a,#2a0a0a);display:flex;align-items:center;justify-content:center;font-size:12rem;filter:brightness(0.4)">📺</div>
+        <div class="carousel-overlay">
+          <div class="carousel-content">
+            <div class="carousel-year">ENGLAND 1966</div>
+            <h3 class="carousel-headline">England's Only World Cup</h3>
+            <p class="carousel-caption">On home soil at Wembley, Geoff Hurst became the only man to score a hat-trick in a World Cup Final as England beat West Germany 4-2. "They think it's all over... it is now!" — the most famous words in British sporting history.</p>
+            <span class="carousel-tag trophy">🏆 Trophy Moment</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end track -->
+  </div>
+  <div class="carousel-controls">
+    <button class="carousel-btn" onclick="moveCarousel(-1)">&#8592;</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <button class="carousel-btn" onclick="moveCarousel(1)">&#8594;</button>
+  </div>
+</section>
+
+<!-- ICONIC MOMENTS GRID -->
+<section class="moments-section" id="moments">
+  <div class="section-header">
+    <p class="section-eyebrow">Goals, Drama & Emotion</p>
+    <h2 class="section-title">World Cup <span>Moments</span></h2>
+  </div>
+  <div class="moments-grid" id="momentsGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- MATCHES -->
+<section class="matches-section" id="matches">
+  <div class="section-header">
+    <p class="section-eyebrow">All 104 Matches</p>
+    <h2 class="section-title">Match <span>Fixtures</span></h2>
+  </div>
+  <div class="matches-filter">
+    <button class="filter-btn active" onclick="filterMatches('all',this)">All Matches</button>
+    <button class="filter-btn" onclick="filterMatches('group',this)">Group Stage</button>
+    <button class="filter-btn" onclick="filterMatches('knockout',this)">Knockout</button>
+    <button class="filter-btn" onclick="filterMatches('USA',this)">🇺🇸 USA</button>
+    <button class="filter-btn" onclick="filterMatches('Canada',this)">🇨🇦 Canada</button>
+    <button class="filter-btn" onclick="filterMatches('Mexico',this)">🇲🇽 Mexico</button>
+  </div>
+  <div id="matchesContainer" style="max-width:1400px;margin:0 auto;padding:0 1rem;"></div>
+</section>
+
+<!-- STADIUMS & CITIES -->
+<section class="stadiums-section" id="stadiums">
+  <div class="section-header">
+    <p class="section-eyebrow">16 Host Cities</p>
+    <h2 class="section-title">Host <span>Cities</span> & Stadiums</h2>
+  </div>
+  <div class="cities-grid" id="citiesGrid"></div>
+</section>
+
+<!-- WORLD CUP MUSIC -->
+<section class="music-section" id="music">
+  <div class="section-header">
+    <p class="section-eyebrow">Official Anthems & Soundtracks</p>
+    <h2 class="section-title">World Cup <span>Music</span></h2>
+  </div>
+  <div class="music-grid" id="musicGrid"></div>
+</section>
+
+<!-- WORLD CUP TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="section-header">
+    <p class="section-eyebrow">Story Mode — 1930 to 2022</p>
+    <h2 class="section-title">The World Cup <span>Timeline</span></h2>
+  </div>
+  <div class="timeline" id="timelineEl"></div>
+</section>
+
+<!-- PREDICTIONS -->
+<section class="predictions-section" id="predictions">
+  <div class="section-header">
+    <p class="section-eyebrow">Fan Engagement</p>
+    <h2 class="section-title">Match <span>Predictions</span></h2>
+  </div>
+  <div class="prediction-game">
+    <p style="text-align:center;color:var(--muted);font-size:0.85rem;margin-bottom:2rem;letter-spacing:0.1em;text-transform:uppercase">Pick your score prediction for the Opening Match</p>
+    <div class="prediction-match" id="predMatch">
+      <div class="pred-team">
+        <div class="pred-flag">🇺🇸</div>
+        <div class="pred-name">United States</div>
+      </div>
+      <div class="pred-vs">VS</div>
+      <div class="pred-team">
+        <div class="pred-flag">🇲🇽</div>
+        <div class="pred-name">Mexico</div>
+      </div>
+    </div>
+    <div class="prediction-input-row">
+      <input type="number" class="score-input" id="scoreHome" min="0" max="20" value="2" placeholder="0">
+      <span class="score-dash">—</span>
+      <input type="number" class="score-input" id="scoreAway" min="0" max="20" value="1" placeholder="0">
+    </div>
+    <button class="predict-btn" onclick="submitPrediction()">⚽ SUBMIT PREDICTION</button>
+    <div class="leaderboard">
+      <p class="lb-title">🏆 Leaderboard</p>
+      <div id="leaderboardList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAN ZONE -->
+<section class="fanzone-section" id="fanzone">
+  <div class="section-header">
+    <p class="section-eyebrow">Travel & Experience</p>
+    <h2 class="section-title">Fan <span>Zone</span></h2>
+  </div>
+  <div class="fanzone-grid" id="fanzoneGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⚽ FIFA World Cup 2026</div>
+  <p class="footer-text">The world's greatest sporting event returns.<br>USA · Canada · Mexico · June 11 – July 19, 2026</p>
+  <div class="footer-social">
+    <a class="social-btn" href="#" title="Twitter">𝕏</a>
+    <a class="social-btn" href="#" title="Instagram">📸</a>
+    <a class="social-btn" href="#" title="Facebook">f</a>
+    <a class="social-btn" href="#" title="TikTok">♪</a>
+    <a class="social-btn" href="#" title="YouTube">▶</a>
+  </div>
+  <p class="footer-text" style="opacity:0.5;font-size:0.7rem">Fan website. Not officially affiliated with FIFA.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="matchModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- NOW PLAYING BAR -->
+<div class="now-playing-bar" id="nowPlayingBar">
+  <div style="font-size:2rem" id="npAlbum">🎵</div>
+  <div class="np-info">
+    <div class="np-title" id="npTitle">Track Name</div>
+    <div class="np-artist" id="npArtist">Artist</div>
+  </div>
+  <div class="np-controls">
+    <button class="np-btn" onclick="prevTrack()">⏮</button>
+    <button class="np-btn play-main" id="npPlayBtn" onclick="toggleMainPlay()">▶</button>
+    <button class="np-btn" onclick="nextTrack()">⏭</button>
+  </div>
+  <button style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:8px" onclick="closePlayer()">✕</button>
+</div>
+
+<!-- CONFETTI -->
+<div class="confetti-container" id="confetti"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const MATCHES = [
+  // Group A
+  {id:1,home:"🇺🇸",away:"🇲🇽",homeName:"USA",awayName:"Mexico",date:"Jun 11",time:"20:00",stadium:"Rose Bowl",city:"Los Angeles",country:"USA",group:"A",stage:"group",status:"upcoming",score:null},
+  {id:2,home:"🇨🇦",away:"🇭🇷",homeName:"Canada",awayName:"Croatia",date:"Jun 12",time:"17:00",stadium:"BMO Field",city:"Toronto",country:"Canada",group:"A",stage:"group",status:"upcoming",score:null},
+  {id:3,home:"🇺🇸",away:"🇭🇷",homeName:"USA",awayName:"Croatia",date:"Jun 17",time:"20:00",stadium:"MetLife Stadium",city:"New York",country:"USA",group:"A",stage:"group",status:"upcoming",score:null},
+  {id:4,home:"🇲🇽",away:"🇨🇦",homeName:"Mexico",awayName:"Canada",date:"Jun 17",time:"17:00",stadium:"Estadio Azteca",city:"Mexico City",country:"Mexico",group:"A",stage:"group",status:"upcoming",score:null},
+  {id:5,home:"🇲🇽",away:"🇭🇷",homeName:"Mexico",awayName:"Croatia",date:"Jun 21",time:"20:00",stadium:"AT&T Stadium",city:"Dallas",country:"USA",group:"A",stage:"group",status:"upcoming",score:null},
+  {id:6,home:"🇺🇸",away:"🇨🇦",homeName:"USA",awayName:"Canada",date:"Jun 21",time:"20:00",stadium:"Levi's Stadium",city:"San Francisco",country:"USA",group:"A",stage:"group",status:"upcoming",score:null},
+  // Group B
+  {id:7,home:"🇦🇷",away:"🇩🇿",homeName:"Argentina",awayName:"Algeria",date:"Jun 12",time:"14:00",stadium:"Hard Rock Stadium",city:"Miami",country:"USA",group:"B",stage:"group",status:"upcoming",score:null},
+  {id:8,home:"🇳🇬",away:"🇵🇱",homeName:"Nigeria",awayName:"Poland",date:"Jun 12",time:"20:00",stadium:"SoFi Stadium",city:"Los Angeles",country:"USA",group:"B",stage:"group",status:"upcoming",score:null},
+  {id:9,home:"🇦🇷",away:"🇵🇱",homeName:"Argentina",awayName:"Poland",date:"Jun 16",time:"20:00",stadium:"MetLife Stadium",city:"New York",country:"USA",group:"B",stage:"group",status:"upcoming",score:null},
+  {id:10,home:"🇦🇷",away:"🇳🇬",homeName:"Argentina",awayName:"Nigeria",date:"Jun 20",time:"20:00",stadium:"Hard Rock Stadium",city:"Miami",country:"USA",group:"B",stage:"group",status:"upcoming",score:null},
+  // Group C
+  {id:11,home:"🇫🇷",away:"🇦🇺",homeName:"France",awayName:"Australia",date:"Jun 13",time:"14:00",stadium:"AT&T Stadium",city:"Dallas",country:"USA",group:"C",stage:"group",status:"upcoming",score:null},
+  {id:12,home:"🇩🇰",away:"🇹🇳",homeName:"Denmark",awayName:"Tunisia",date:"Jun 13",time:"17:00",stadium:"Estadio Akron",city:"Guadalajara",country:"Mexico",group:"C",stage:"group",status:"upcoming",score:null},
+  {id:13,home:"🇫🇷",away:"🇩🇰",homeName:"France",awayName:"Denmark",date:"Jun 18",time:"20:00",stadium:"Rose Bowl",city:"Los Angeles",country:"USA",group:"C",stage:"group",status:"upcoming",score:null},
+  {id:14,home:"🇫🇷",away:"🇹🇳",homeName:"France",awayName:"Tunisia",date:"Jun 23",time:"17:00",stadium:"Levi's Stadium",city:"San Francisco",country:"USA",group:"C",stage:"group",status:"upcoming",score:null},
+  // Group D
+  {id:15,home:"🇧🇷",away:"🇷🇸",homeName:"Brazil",awayName:"Serbia",date:"Jun 13",time:"20:00",stadium:"SoFi Stadium",city:"Los Angeles",country:"USA",group:"D",stage:"group",status:"upcoming",score:null},
+  {id:16,home:"🇨🇭",away:"🇨🇲",homeName:"Switzerland",awayName:"Cameroon",date:"Jun 14",time:"14:00",stadium:"Estadio BBVA",city:"Monterrey",country:"Mexico",group:"D",stage:"group",status:"upcoming",score:null},
+  {id:17,home:"🇧🇷",away:"🇨🇭",homeName:"Brazil",awayName:"Switzerland",date:"Jun 19",time:"20:00",stadium:"MetLife Stadium",city:"New York",country:"USA",group:"D",stage:"group",status:"upcoming",score:null},
+  {id:18,home:"🇧🇷",away:"🇨🇲",homeName:"Brazil",awayName:"Cameroon",date:"Jun 23",time:"20:00",stadium:"Hard Rock Stadium",city:"Miami",country:"USA",group:"D",stage:"group",status:"upcoming",score:null},
+  // Group E
+  {id:19,home:"🇩🇪",away:"🇯🇵",homeName:"Germany",awayName:"Japan",date:"Jun 14",time:"17:00",stadium:"Gillette Stadium",city:"Boston",country:"USA",group:"E",stage:"group",status:"upcoming",score:null},
+  {id:20,home:"🇨🇴",away:"🇲🇦",homeName:"Colombia",awayName:"Morocco",date:"Jun 14",time:"20:00",stadium:"Empower Field",city:"Denver",country:"USA",group:"E",stage:"group",status:"upcoming",score:null},
+  {id:21,home:"🇩🇪",away:"🇨🇴",homeName:"Germany",awayName:"Colombia",date:"Jun 19",time:"14:00",stadium:"AT&T Stadium",city:"Dallas",country:"USA",group:"E",stage:"group",status:"upcoming",score:null},
+  {id:22,home:"🇩🇪",away:"🇲🇦",homeName:"Germany",awayName:"Morocco",date:"Jun 23",time:"14:00",stadium:"Estadio Akron",city:"Guadalajara",country:"Mexico",group:"E",stage:"group",status:"upcoming",score:null},
+  // Group F
+  {id:23,home:"🇵🇹",away:"🇬🇭",homeName:"Portugal",awayName:"Ghana",date:"Jun 15",time:"14:00",stadium:"Empower Field",city:"Denver",country:"USA",group:"F",stage:"group",status:"upcoming",score:null},
+  {id:24,home:"🇺🇾",away:"🇰🇷",homeName:"Uruguay",awayName:"South Korea",date:"Jun 15",time:"17:00",stadium:"Lumen Field",city:"Seattle",country:"USA",group:"F",stage:"group",status:"upcoming",score:null},
+  {id:25,home:"🇵🇹",away:"🇺🇾",homeName:"Portugal",awayName:"Uruguay",date:"Jun 20",time:"17:00",stadium:"Gillette Stadium",city:"Boston",country:"USA",group:"F",stage:"group",status:"upcoming",score:null},
+  {id:26,home:"🇵🇹",away:"🇰🇷",homeName:"Portugal",awayName:"South Korea",date:"Jun 24",time:"17:00",stadium:"Empower Field",city:"Denver",country:"USA",group:"F",stage:"group",status:"upcoming",score:null},
+  // Group G
+  {id:27,home:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",away:"🇮🇷",homeName:"England",awayName:"Iran",date:"Jun 15",time:"20:00",stadium:"MetLife Stadium",city:"New York",country:"USA",group:"G",stage:"group",status:"upcoming",score:null},
+  {id:28,home:"🇳🇱",away:"🇸🇳",homeName:"Netherlands",awayName:"Senegal",date:"Jun 16",time:"14:00",stadium:"Rose Bowl",city:"Los Angeles",country:"USA",group:"G",stage:"group",status:"upcoming",score:null},
+  {id:29,home:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",away:"🇳🇱",homeName:"England",awayName:"Netherlands",date:"Jun 21",time:"17:00",stadium:"AT&T Stadium",city:"Dallas",country:"USA",group:"G",stage:"group",status:"upcoming",score:null},
+  {id:30,home:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",away:"🇸🇳",homeName:"England",awayName:"Senegal",date:"Jun 25",time:"17:00",stadium:"Gillette Stadium",city:"Boston",country:"USA",group:"G",stage:"group",status:"upcoming",score:null},
+  // Group H
+  {id:31,home:"🇪🇸",away:"🇨🇷",homeName:"Spain",awayName:"Costa Rica",date:"Jun 16",time:"17:00",stadium:"SoFi Stadium",city:"Los Angeles",country:"USA",group:"H",stage:"group",status:"upcoming",score:null},
+  {id:32,home:"🇯🇲",away:"🇨🇮",homeName:"Jamaica",awayName:"Ivory Coast",date:"Jun 16",time:"20:00",stadium:"Levi's Stadium",city:"San Francisco",country:"USA",group:"H",stage:"group",status:"upcoming",score:null},
+  {id:33,home:"🇪🇸",away:"🇯🇲",homeName:"Spain",awayName:"Jamaica",date:"Jun 21",time:"14:00",stadium:"Hard Rock Stadium",city:"Miami",country:"USA",group:"H",stage:"group",status:"upcoming",score:null},
+  {id:34,home:"🇪🇸",away:"🇨🇮",homeName:"Spain",awayName:"Ivory Coast",date:"Jun 25",time:"14:00",stadium:"MetLife Stadium",city:"New York",country:"USA",group:"H",stage:"group",status:"upcoming",score:null},
+  // Knockout
+  {id:50,home:"🏆",away:"🥈",homeName:"Group A 1st",awayName:"Group B 2nd",date:"Jul 2",time:"18:00",stadium:"MetLife Stadium",city:"New York",country:"USA",group:null,stage:"knockout",status:"upcoming",score:null},
+  {id:51,home:"🏆",away:"🥈",homeName:"Group C 1st",awayName:"Group D 2nd",date:"Jul 3",time:"18:00",stadium:"Rose Bowl",city:"Los Angeles",country:"USA",group:null,stage:"knockout",status:"upcoming",score:null},
+  {id:52,home:"🏆",away:"🥈",homeName:"Group E 1st",awayName:"Group F 2nd",date:"Jul 4",time:"21:00",stadium:"AT&T Stadium",city:"Dallas",country:"USA",group:null,stage:"knockout",status:"upcoming",score:null},
+  {id:53,home:"🏆",away:"🥈",homeName:"Group G 1st",awayName:"Group H 2nd",date:"Jul 5",time:"21:00",stadium:"Hard Rock Stadium",city:"Miami",country:"USA",group:null,stage:"knockout",status:"upcoming",score:null},
+  {id:60,home:"🥇",away:"🥇",homeName:"QF Winner 1",awayName:"QF Winner 2",date:"Jul 9",time:"20:00",stadium:"MetLife Stadium",city:"New York",country:"USA",group:null,stage:"knockout",status:"upcoming",score:null},
+  {id:61,home:"🥇",away:"🥇",homeName:"QF Winner 3",awayName:"QF Winner 4",date:"Jul 10",time:"20:00",stadium:"Rose Bowl",city:"Los Angeles",country:"USA",group:null,stage:"knockout",status:"upcoming",score:null},
+  {id:70,home:"🥇",away:"🥇",homeName:"SF Winner 1",awayName:"SF Winner 2",date:"Jul 19",time:"18:00",stadium:"MetLife Stadium",city:"New York",country:"USA",group:null,stage:"knockout",status:"upcoming",score:null, special:"final"},
+];
+
+const MOMENTS = [
+  {cat:"goal",emoji:"🎯",year:1986,title:"Maradona's Goal of the Century",desc:"Hand of God aside, his 60-yard solo run vs England in '86 stands as the greatest goal in World Cup history. Six defenders nutmegged, a nation in ecstasy."},
+  {cat:"heartbreak",emoji:"💔",year:2014,title:"The Mineirão Massacre — 7-1",desc:"Brazil dismantled on home soil. Scolari's team shipped 5 goals in 18 first-half minutes. The 'Mineirazo' traumatized a football nation."},
+  {cat:"goal",emoji:"⚽",year:2022,title:"Mbappé's Hat-Trick in the Final",desc:"Down 3-2 with 10 minutes left, Mbappé equalized with a screamer then scored a third in extra time. France lost, but Mbappé won everything."},
+  {cat:"fan",emoji:"🎉",year:2018,title:"Croatia's Unforgettable Journey",desc:"A nation of 4 million reached the World Cup Final. Every city in Croatia erupted. Modric wept. The whole country wept. The world was moved."},
+  {cat:"goal",emoji:"🔥",year:2010,title:"James Rodriguez's Goal vs Uruguay",desc:"The Colombian trapped a looping cross on his chest, spun, and volleyed into the net. Not just the best goal of 2014 — one of the best ever."},
+  {cat:"heartbreak",emoji:"😭",year:1994,title:"Baggio's Missed Penalty",desc:"Roberto Baggio, Italy's greatest player, stepped up to take the decisive penalty in the World Cup Final. He skied it over the bar. Italy's dream died."},
+  {cat:"fan",emoji:"🌟",year:2022,title:"Morocco's Historic Semi-Final Run",desc:"The first African nation to reach the World Cup Semi-Finals. Atlas Lions carried an entire continent on their shoulders. Emotional scenes everywhere."},
+  {cat:"iconic",emoji:"🏆",year:2022,title:"Messi's Redemption Arc",desc:"Four World Cups. Three Ballon d'Ors. One missing piece. In Qatar, Messi finally completed his collection in the greatest final ever played."},
+  {cat:"goal",emoji:"💫",year:1970,title:"Pelé's Header vs Italy",desc:"The iconic Pelé header in the 1970 final. Jumping above the Italian defender, his neck muscles absorbing the ball perfectly. Poetry in motion."},
+  {cat:"heartbreak",emoji:"🤯",year:2006,title:"Zidane's Headbutt",desc:"His last act in professional football. Zinedine Zidane headbutted Materazzi in extra time of the World Cup Final. A red card. An ending."},
+  {cat:"fan",emoji:"🥁",year:2010,title:"The Vuvuzela World Cup",desc:"South Africa 2010 introduced the world to the vuvuzela. A symphony of plastic horns that divided opinion but defined an entire tournament."},
+  {cat:"iconic",emoji:"✋",year:1986,title:"The Hand of God",desc:"Maradona punched the ball into England's net with his left hand and then celebrated as if it were a normal goal. 'A little with the head of Maradona, a little with the hand of God.'"},
+];
+
+const CITIES = [
+  {name:"New York / New Jersey",country:"USA",flag:"🇺🇸",emoji:"🗽",stadiums:"MetLife Stadium",capacity:"82,500",matches:"8 matches (including Final)",desc:"The Big Apple hosts the ultimate prize. MetLife Stadium will stage the World Cup Final on July 19, 2026."},
+  {name:"Los Angeles",country:"USA",flag:"🇺🇸",emoji:"🎬",stadiums:"SoFi Stadium, Rose Bowl",capacity:"70,240 / 90,888",matches:"10 matches",desc:"Hollywood's stage. Two iconic venues split the load — SoFi for the tech era, Rose Bowl for the classic era."},
+  {name:"Dallas",country:"USA",flag:"🇺🇸",emoji:"🤠",stadiums:"AT&T Stadium",capacity:"92,200",matches:"7 matches",desc:"Jerry's World. The largest domed stadium on Earth hosts some of the biggest matches of the tournament."},
+  {name:"Miami",country:"USA",flag:"🇺🇸",emoji:"🌴",stadiums:"Hard Rock Stadium",capacity:"64,767",matches:"7 matches",desc:"Sunshine, beaches, and football. Miami's Latin-influenced fan base will create an electric atmosphere."},
+  {name:"San Francisco",country:"USA",flag:"🇺🇸",emoji:"🌉",stadiums:"Levi's Stadium",capacity:"68,500",matches:"6 matches",desc:"The Bay Area brings Silicon Valley energy to the beautiful game. Nestled between bay and mountains."},
+  {name:"Seattle",country:"USA",flag:"🇺🇸",emoji:"☔",stadiums:"Lumen Field",capacity:"68,740",matches:"6 matches",desc:"The Emerald City's Lumen Field is famed for its atmosphere. Home of the Sounders — Seattle knows football."},
+  {name:"Boston",country:"USA",flag:"🇺🇸",emoji:"🦞",stadiums:"Gillette Stadium",capacity:"65,878",matches:"6 matches",desc:"The Patriots' backyard transforms into a football festival. Boston's intense fan culture suits the World Cup perfectly."},
+  {name:"Denver",country:"USA",flag:"🇺🇸",emoji:"🏔",stadiums:"Empower Field",capacity:"76,125",matches:"6 matches",desc:"Mile High altitude adds an extra dimension. Teams must adapt to the unique atmospheric conditions at 5,280 feet."},
+  {name:"Kansas City",country:"USA",flag:"🇺🇸",emoji:"🎷",stadiums:"Arrowhead Stadium",capacity:"76,416",matches:"6 matches",desc:"Considered the loudest stadium in the NFL, Arrowhead's atmosphere promises to be unlike anything seen before."},
+  {name:"Houston",country:"USA",flag:"🇺🇸",emoji:"🚀",stadiums:"NRG Stadium",capacity:"72,220",matches:"7 matches",desc:"Space City hosts earth-shattering matches. NRG Stadium retractable roof means come rain or shine."},
+  {name:"Atlanta",country:"USA",flag:"🇺🇸",emoji:"🍑",stadiums:"Mercedes-Benz Stadium",capacity:"71,000",matches:"7 matches",desc:"One of the world's most spectacular stadiums. The halo video board and retractable roof create a unique atmosphere."},
+  {name:"Philadelphia",country:"USA",flag:"🇺🇸",emoji:"🔔",stadiums:"Lincoln Financial Field",capacity:"69,796",matches:"6 matches",desc:"The City of Brotherly Love brings its passionate sports culture to football. Steps from the Rocky statue."},
+  {name:"Toronto",country:"Canada",flag:"🇨🇦",emoji:"🍁",stadiums:"BMO Field",capacity:"45,000",matches:"6 matches",desc:"Canada's football capital. BMO Field's intimate atmosphere creates intensity. Canada's World Cup dream starts here."},
+  {name:"Vancouver",country:"Canada",flag:"🇨🇦",emoji:"🏔",stadiums:"BC Place",capacity:"54,500",matches:"6 matches",desc:"Surrounded by mountains and ocean, BC Place offers a breathtaking backdrop for World Cup football."},
+  {name:"Mexico City",country:"Mexico",flag:"🇲🇽",emoji:"🏟",stadiums:"Estadio Azteca",capacity:"87,523",matches:"7 matches (opening)",desc:"The legendary Azteca hosts the opening game. Scene of the Hand of God, Goal of the Century, and World Cup history."},
+  {name:"Guadalajara",country:"Mexico",flag:"🇲🇽",emoji:"🌵",stadiums:"Estadio Akron",capacity:"49,850",matches:"6 matches",desc:"Mexico's second city and heartland of mariachi culture. Estadio Akron is one of Latin America's most modern venues."},
+];
+
+const MUSIC = [
+  {title:"Tukoh Taka", artist:"Nicki Minaj, Maluma & Myriam Fares", year:"2022", emoji:"🎤", color:"#1a0a2a", youtubeId:"tg-xN8Oy-Ck"},
+  {title:"Hayya Hayya (Better Together)", artist:"Trinidad Cardona, DaVido & AISHA", year:"2022", emoji:"🌍", color:"#0a1a2a", youtubeId:"ZaKdLdJJpok"},
+  {title:"Light the Sky", artist:"Nora Fatehi, Balqees, Rahma Riad & Manal", year:"2022", emoji:"✨", color:"#1a1a0a", youtubeId:"2bF_K3n9WBU"},
+  {title:"The World Is Yours to Take", artist:"Lil Baby", year:"2022", emoji:"🏆", color:"#0a1a0a", youtubeId:"MBnRUGKtK_M"},
+  {title:"Living on the Edge", artist:"Tears for Fears ft. Wyclef Jean", year:"2018", emoji:"🎸", color:"#1a0a0a", youtubeId:"9J4sMhT8Dbo"},
+  {title:"Colors", artist:"Jason Derulo", year:"2018", emoji:"🎨", color:"#0a0a1a", youtubeId:"XFu-i_0h2BA"},
+  {title:"We Are One (Ole Ola)", artist:"Pitbull ft. Jennifer Lopez & Claudia Leitte", year:"2014", emoji:"🎊", color:"#1a1a1a", youtubeId:"dsk9xMGlK2k"},
+  {title:"La La La", artist:"Shakira ft. Carlinhos Brown", year:"2014", emoji:"💃", color:"#1a0a1a", youtubeId:"GgHDkdRLSzY"},
+  {title:"Waka Waka (This Time for Africa)", artist:"Shakira", year:"2010", emoji:"🌍", color:"#0a1a0a", youtubeId:"pRpeEdMmmQ0"},
+  {title:"Wavin' Flag", artist:"K'naan", year:"2010", emoji:"🚩", color:"#0a0a1a", youtubeId:"amBnDIFbEg0"},
+  {title:"The Cup of Life (La Copa de la Vida)", artist:"Ricky Martin", year:"1998", emoji:"🎺", color:"#1a0a0a", youtubeId:"5XL_nEVgDsQ"},
+  {title:"Boom", artist:"Anastacia", year:"2002", emoji:"💥", color:"#0a1a1a", youtubeId:null},
+];
+
+const TIMELINE_DATA = [
+  {year:1930, host:"Uruguay", winner:"🇺🇾 Uruguay", final:"Uruguay 4-2 Argentina", fact:"The inaugural World Cup hosted 13 teams. Uruguay won at home, cementing football's first dynasty."},
+  {year:1950, host:"Brazil", winner:"🇺🇾 Uruguay", final:"Uruguay 2-1 Brazil", fact:"The 'Maracanazo' — 200,000 fans at the Maracanã watched Brazil lose the deciding game to Uruguay in football's biggest shock."},
+  {year:1958, host:"Sweden", winner:"🇧🇷 Brazil", final:"Brazil 5-2 Sweden", fact:"A 17-year-old Pelé burst onto the world stage, scoring twice in the final. The greatest career in football had begun."},
+  {year:1966, host:"England", winner:"🏴󠁧󠁢󠁥󠁮󠁧󠁿 England", final:"England 4-2 West Germany", fact:"Geoff Hurst's hat-trick. The controversial 'over the line' goal. 'They think it's all over... it is now!' England's only title."},
+  {year:1970, host:"Mexico", winner:"🇧🇷 Brazil", final:"Brazil 4-1 Italy", fact:"Pelé's finest hour. Brazil's 1970 team is widely considered the greatest World Cup squad ever assembled. Pure attacking football."},
+  {year:1978, host:"Argentina", winner:"🇦🇷 Argentina", final:"Argentina 3-1 Netherlands", fact:"Amid political controversy, Argentina won on home soil. Ticker tape filled the air as the hosts lifted their first title."},
+  {year:1986, host:"Mexico", winner:"🇦🇷 Argentina", final:"Argentina 3-2 West Germany", fact:"Maradona's tournament. The Hand of God AND the Goal of the Century in the same match. Football's most complex genius."},
+  {year:1990, host:"Italy", winner:"🇩🇪 West Germany", final:"West Germany 1-0 Argentina", fact:"Italia '90 — the tournament of Nessun Dorma. Low on goals but impossibly high on drama, emotion and atmosphere."},
+  {year:1994, host:"USA", winner:"🇧🇷 Brazil", final:"Brazil 0-0 Italy (3-2 pens)", fact:"Roberto Baggio's missed penalty. Brazil's record fourth title. The tournament that introduced football to America."},
+  {year:1998, host:"France", winner:"🇫🇷 France", final:"France 3-0 Brazil", fact:"Zidane's brace, Ronaldo's mysterious collapse on the day, and France's first World Cup on home soil. A perfect summer."},
+  {year:2002, host:"Japan/S.Korea", winner:"🇧🇷 Brazil", final:"Brazil 2-0 Germany", fact:"Ronaldo's redemption — two goals in the final four years after his collapse in Paris. Football's most emotional comeback."},
+  {year:2006, host:"Germany", winner:"🇮🇹 Italy", final:"Italy 1-1 France (5-3 pens)", fact:"Zidane's headbutt. Cannavaro's masterclass. Italy prevailed on penalties in one of football's most dramatic finals."},
+  {year:2010, host:"South Africa", winner:"🇪🇸 Spain", final:"Spain 1-0 Netherlands (AET)", fact:"Iniesta's extra-time winner. Spain's tiki-taka reached its zenith. The first World Cup on African soil. The vuvuzela era."},
+  {year:2014, host:"Brazil", winner:"🇩🇪 Germany", final:"Germany 1-0 Argentina (AET)", fact:"The Mineirazo. The rematch final. Mario Götze's extra-time chest-and-volley gave Germany their fourth title in Brazil."},
+  {year:2018, host:"Russia", winner:"🇫🇷 France", final:"France 4-2 Croatia", fact:"Mbappé at 19 became only the second teenager to score in a final. Croatia's remarkable journey ended in Moscow."},
+  {year:2022, host:"Qatar", winner:"🇦🇷 Argentina", final:"Argentina 3-3 France (4-2 pens)", fact:"The greatest final ever played. Mbappé's hat-trick. Messi's redemption. An unforgettable 120 minutes. Argentina champions."},
+  {year:2026, host:"USA/Canada/Mexico", winner:"🤔 TBD", final:"MetLife Stadium, New York", fact:"The first 48-team World Cup. Three nations hosting. 104 matches. Kickoff: June 11, 2026. The world is ready."},
+];
+
+const FANZONE_ITEMS = [
+  {icon:"✈️",title:"Getting There",body:"All 16 host cities have major international airports. The USA's domestic network connects cities efficiently. ESTA waivers cover most nationalities for USA travel. Canada and Mexico have their own entry requirements — check early."},
+  {icon:"🏨",title:"Accommodation",body:"Book NOW — 2026 hotels are selling fast. Consider Airbnb, fan villages, and accommodation packages through official FIFA channels. New York, LA and Dallas will be most expensive. Border cities offer cross-country deals."},
+  {icon:"🚂",title:"Getting Around",body:"Amtrak connects many host cities on the East Coast. The Sunset Limited runs LA to New Orleans. Domestic flights are often cheaper. Shared rides and public transport work well in New York, Boston and Seattle."},
+  {icon:"🎪",title:"Fan Festivals",body:"Every host city will have an official FIFA Fan Festival with big screens, food stalls, live entertainment, and interactive experiences. Free to attend. Expect up to 50,000 fans per city. Check fifa.com for dates and locations."},
+  {icon:"🌮",title:"Food & Culture",body:"From NYC street food to LA tacos, Boston seafood to Miami's Cuban sandwiches — every host city offers incredible cuisine. Mexico City's food scene is world-class. Try the local specialties wherever you land."},
+  {icon:"📱",title:"Stadium Tips",body:"Download the FIFA+ app for tickets, match info, and stadium navigation. Arrive 90 minutes early for big games. Cashless payments only in most venues. No flags larger than 2x1.5m. Show your passport for ID checks."},
+  {icon:"🌡️",title:"Weather Guide",body:"June-July in the USA is hot and humid, especially in Miami, Houston and Dallas. Seattle and Denver are milder. Mexico City is pleasant year-round. Canada is warm in summer. Pack light layers and sunscreen."},
+  {icon:"⚽",title:"Atmosphere Guide",body:"Kansas City's Arrowhead, MetLife and the Rose Bowl promise the loudest atmospheres. Arrive early to soak in the pre-match build-up. Join the fan marches — they're a World Cup tradition and an experience in themselves."},
+];
+
+// ============================================================
+// COUNTDOWN
+// ============================================================
+function updateCountdown() {
+  const target = new Date('2026-06-11T20:00:00-05:00');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '000';
+    return;
+  }
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+  const secs = Math.floor((diff % (1000*60)) / 1000);
+  document.getElementById('cd-days').textContent = String(days).padStart(3,'0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ============================================================
+// HERO STARS
+// ============================================================
+(function() {
+  const c = document.getElementById('heroStars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*2}s;`;
+    c.appendChild(s);
+  }
+})();
+
+// ============================================================
+// CAROUSEL
+// ============================================================
+let carouselIndex = 0;
+const totalSlides = document.querySelectorAll('.carousel-slide').length;
+let carouselTimer;
+
+function buildDots() {
+  const container = document.getElementById('carouselDots');
+  container.innerHTML = '';
+  for(let i=0;i<totalSlides;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.onclick = () => goToSlide(i);
+    container.appendChild(d);
+  }
+}
+function goToSlide(i) {
+  const slides = document.querySelectorAll('.carousel-slide');
+  slides[carouselIndex].classList.remove('active');
+  carouselIndex = (i + totalSlides) % totalSlides;
+  document.getElementById('carouselTrack').style.transform = `translateX(-${carouselIndex*100}%)`;
+  slides[carouselIndex].classList.add('active');
+  document.querySelectorAll('.dot').forEach((d,idx) => d.classList.toggle('active', idx===carouselIndex));
+  resetCarouselTimer();
+}
+function moveCarousel(dir) { goToSlide(carouselIndex + dir); }
+function resetCarouselTimer() {
+  clearInterval(carouselTimer);
+  carouselTimer = setInterval(() => moveCarousel(1), 5000);
+}
+buildDots();
+resetCarouselTimer();
+
+// Touch swipe for carousel
+let touchStartX = 0;
+document.getElementById('carouselTrack').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+document.getElementById('carouselTrack').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(dx) > 50) moveCarousel(dx < 0 ? 1 : -1);
+});
+
+// ============================================================
+// MOMENTS GRID
+// ============================================================
+function renderMoments() {
+  const grid = document.getElementById('momentsGrid');
+  const catLabels = {goal:'Stunning Goal',heartbreak:'Heartbreak',fan:'Fan Moment',iconic:'Iconic Moment'};
+  grid.innerHTML = MOMENTS.map(m => `
+    <div class="moment-card">
+      <div class="moment-img-wrap" style="background:linear-gradient(135deg,${m.cat==='goal'?'#0a2a0a,#1a0a0a':m.cat==='heartbreak'?'#0a0a2a,#2a0a0a':m.cat==='fan'?'#2a1a0a,#0a1a0a':'#1a0a2a,#0a2a1a'})">
+        <div class="moment-emoji">${m.emoji}</div>
+        <div class="moment-img-overlay"></div>
+        <div class="moment-year-badge">${m.year}</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-category ${m.cat}-cat">${catLabels[m.cat]}</div>
+        <div class="moment-title">${m.title}</div>
+        <p class="moment-desc">${m.desc}</p>
+      </div>
+    </div>`).join('');
+}
+renderMoments();
+
+// ============================================================
+// MATCHES
+// ============================================================
+function renderMatches(filter) {
+  const container = document.getElementById('matchesContainer');
+  let filtered = [...MATCHES];
+  if (filter === 'group') filtered = filtered.filter(m => m.stage === 'group');
+  else if (filter === 'knockout') filtered = filtered.filter(m => m.stage === 'knockout');
+  else if (['USA','Canada','Mexico'].includes(filter)) filtered = filtered.filter(m => m.country === filter);
+
+  // Group by group stage
+  if (filter === 'knockout' || filter === 'all' && false) {
+    // just show flat
+  }
+  
+  const groups = {};
+  filtered.forEach(m => {
+    const key = m.stage === 'knockout' ? 'Knockout Stage' : `Group ${m.group}`;
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(m);
+  });
+
+  let html = '';
+  const groupOrder = ['Group A','Group B','Group C','Group D','Group E','Group F','Group G','Group H','Knockout Stage'];
+  const sortedKeys = groupOrder.filter(k => groups[k]);
+
+  sortedKeys.forEach(groupKey => {
+    html += `<div class="group-header">${groupKey}</div><div class="matches-grid">`;
+    groups[groupKey].forEach(m => {
+      const isSpecial = m.special === 'final';
+      html += `
+      <div class="match-card ${m.status === 'live' ? 'live':''} ${isSpecial?'final-card':''}" onclick="openMatchModal(${m.id})" style="${isSpecial?'border-color:rgba(255,215,0,0.5);background:rgba(255,215,0,0.05)':''}">
+        ${isSpecial ? `<div style="text-align:center;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:0.75rem">🏆 WORLD CUP FINAL</div>` : ''}
+        <div class="match-header">
+          <span class="match-date-info">${m.date} · ${m.time} local</span>
+          <span class="match-status status-${m.status}">${m.status === 'live' ? '⚡ LIVE' : m.status === 'final' ? '✓ FINAL' : 'Upcoming'}</span>
+        </div>
+        <div class="match-teams">
+          <div class="team-side">
+            <div class="team-flag">${m.home}</div>
+            <div class="team-name">${m.homeName}</div>
+          </div>
+          <div class="match-score-area">
+            ${m.score ? `<div class="score-display">${m.score}</div>` : `<div class="score-vs">VS</div>`}
+          </div>
+          <div class="team-side away">
+            <div class="team-flag">${m.away}</div>
+            <div class="team-name">${m.awayName}</div>
+          </div>
+        </div>
+        <div class="match-footer">
+          <span class="stadium-icon">🏟</span>
+          <span>${m.stadium} · ${m.city}, ${m.country === 'USA' ? '🇺🇸' : m.country === 'Canada' ? '🇨🇦' : '🇲🇽'} ${m.country}</span>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+}
+renderMatches('all');
+
+function filterMatches(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMatches(filter);
+}
+
+// ============================================================
+// MATCH MODAL
+// ============================================================
+function openMatchModal(id) {
+  const m = MATCHES.find(x => x.id === id);
+  if (!m) return;
+  const content = document.getElementById('modalContent');
+  content.innerHTML = `
+    <div class="modal-title">${m.stage === 'knockout' ? '⚔️ Knockout' : `Group ${m.group}`} · ${m.date}</div>
+    <div class="modal-teams">
+      <div class="modal-team">
+        <div class="modal-flag">${m.home}</div>
+        <div class="modal-tname">${m.homeName}</div>
+      </div>
+      <div class="modal-score">${m.score || 'VS'}</div>
+      <div class="modal-team">
+        <div class="modal-flag">${m.away}</div>
+        <div class="modal-tname">${m.awayName}</div>
+      </div>
+    </div>
+    <div class="modal-info-grid">
+      <div class="modal-info-item"><div class="modal-info-label">Stadium</div><div class="modal-info-value">🏟 ${m.stadium}</div></div>
+      <div class="modal-info-item"><div class="modal-info-label">City</div><div class="modal-info-value">📍 ${m.city}, ${m.country}</div></div>
+      <div class="modal-info-item"><div class="modal-info-label">Kickoff</div><div class="modal-info-value">⏰ ${m.time} Local</div></div>
+      <div class="modal-info-item"><div class="modal-info-label">Status</div><div class="modal-info-value">${m.status === 'live' ? '⚡ LIVE' : m.status === 'final' ? '✓ Final' : '📅 Upcoming'}</div></div>
+    </div>
+    <div style="margin-top:1.5rem;padding:1rem;background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.15);border-radius:10px;font-size:0.82rem;color:var(--muted);text-align:center">
+      Add to calendar · Share match · Set reminder
+    </div>`;
+  document.getElementById('matchModal').classList.add('open');
+  if (m.special === 'final') launchConfetti();
+}
+function closeModal() { document.getElementById('matchModal').classList.remove('open'); }
+document.getElementById('matchModal').addEventListener('click', e => { if(e.target === document.getElementById('matchModal')) closeModal(); });
+
+// ============================================================
+// CITIES
+// ============================================================
+function renderCities() {
+  const grid = document.getElementById('citiesGrid');
+  grid.innerHTML = CITIES.map(c => `
+    <div class="city-card">
+      <div class="city-hero" style="background:linear-gradient(135deg,${c.country==='USA'?'#0a1a2a,#1a0a0a':c.country==='Canada'?'#1a0a0a,#2a0a0a':'#1a0a0a,#0a1a0a'})">
+        <div class="city-emoji">${c.emoji}</div>
+        <div class="city-country-flag">${c.flag}</div>
+      </div>
+      <div class="city-body">
+        <div class="city-name">${c.name}</div>
+        <div class="city-country">${c.country}</div>
+        <div class="city-stadiums">🏟 ${c.stadiums}</div>
+        <p class="city-stadiums" style="margin-top:0.5rem">${c.desc}</p>
+        <div class="city-matches-count">⚽ ${c.matches}</div>
+      </div>
+    </div>`).join('');
+}
+renderCities();
+
+// ============================================================
+// MUSIC
+// ============================================================
+let currentTrack = null;
+let isPlaying = false;
+let progressInterval = null;
+let progressPercent = 0;
+
+function renderMusic() {
+  const grid = document.getElementById('musicGrid');
+  grid.innerHTML = MUSIC.map((s, i) => `
+    <div class="music-card" id="music-card-${i}" onclick="playTrack(${i})">
+      <div class="music-album" style="background:linear-gradient(135deg,${s.color},${s.color}88)">
+        <div class="music-vinyl">
+          <span style="font-size:1.5rem">${s.emoji}</span>
+        </div>
+      </div>
+      <div class="music-info">
+        <div class="music-title">${s.title}</div>
+        <div class="music-artist">${s.artist}</div>
+        <div class="music-year">World Cup ${s.year}</div>
+      </div>
+      <div class="music-controls" onclick="event.stopPropagation()">
+        <button class="play-btn" id="play-btn-${i}" onclick="playTrack(${i})">▶</button>
+        <div class="music-progress">
+          <div class="progress-bar" onclick="seekTrack(event, ${i})">
+            <div class="progress-fill" id="prog-${i}"></div>
+          </div>
+          <div class="music-time" id="time-${i}">0:00 / 3:30</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+renderMusic();
+
+function playTrack(i) {
+  const song = MUSIC[i];
+  if (currentTrack === i && isPlaying) {
+    pauseTrack();
+    return;
+  }
+  // Stop previous
+  if (currentTrack !== null) {
+    document.getElementById(`music-card-${currentTrack}`)?.classList.remove('playing');
+    document.getElementById(`play-btn-${currentTrack}`)?.textContent && (document.getElementById(`play-btn-${currentTrack}`).textContent = '▶');
+  }
+  currentTrack = i;
+  isPlaying = true;
+  document.getElementById(`music-card-${i}`).classList.add('playing');
+  document.getElementById(`play-btn-${i}`).textContent = '⏸';
+  
+  // Update now playing bar
+  const bar = document.getElementById('nowPlayingBar');
+  bar.classList.add('active');
+  document.getElementById('npTitle').textContent = song.title;
+  document.getElementById('npArtist').textContent = `${song.artist} · ${song.year}`;
+  document.getElementById('npAlbum').textContent = song.emoji;
+  document.getElementById('npPlayBtn').textContent = '⏸';
+  
+  // Simulate progress
+  clearInterval(progressInterval);
+  progressPercent = 0;
+  const duration = 210; // 3:30
+  progressInterval = setInterval(() => {
+    progressPercent += (100/duration);
+    if (progressPercent >= 100) { progressPercent = 0; nextTrack(); return; }
+    const el = document.getElementById(`prog-${currentTrack}`);
+    if (el) el.style.width = progressPercent + '%';
+    const secs = Math.floor(progressPercent / 100 * duration);
+    const m = Math.floor(secs/60), s = secs%60;
+    const timeEl = document.getElementById(`time-${currentTrack}`);
+    if (timeEl) timeEl.textContent = `${m}:${String(s).padStart(2,'0')} / 3:30`;
+  }, 1000);
+
+  // Open YouTube if available
+  if (song.youtubeId) {
+    // Show a nice link
+    showYouTubeToast(song.title, song.youtubeId);
+  }
+}
+
+function showYouTubeToast(title, videoId) {
+  const existing = document.getElementById('ytToast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.id = 'ytToast';
+  t.innerHTML = `<span>🎵 ${title}</span><a href="https://youtube.com/watch?v=${videoId}" style="color:var(--gold);text-decoration:none;font-weight:700;margin-left:1rem">Watch on YouTube ↗</a><button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--muted);cursor:pointer;margin-left:1rem">✕</button>`;
+  t.style.cssText = 'position:fixed;top:80px;right:1.5rem;z-index:1500;background:var(--dark2);border:1px solid rgba(255,215,0,0.3);border-radius:10px;padding:0.75rem 1rem;font-size:0.82rem;display:flex;align-items:center;gap:0.5rem;box-shadow:0 4px 20px rgba(0,0,0,0.4)';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 8000);
+}
+
+function pauseTrack() {
+  isPlaying = false;
+  clearInterval(progressInterval);
+  if (currentTrack !== null) {
+    document.getElementById(`play-btn-${currentTrack}`)?.textContent && (document.getElementById(`play-btn-${currentTrack}`).textContent = '▶');
+    document.getElementById(`music-card-${currentTrack}`)?.classList.remove('playing');
+  }
+  document.getElementById('npPlayBtn').textContent = '▶';
+}
+function toggleMainPlay() {
+  if (isPlaying) pauseTrack();
+  else if (currentTrack !== null) playTrack(currentTrack);
+}
+function nextTrack() {
+  if (currentTrack === null) playTrack(0);
+  else playTrack((currentTrack + 1) % MUSIC.length);
+}
+function prevTrack() {
+  if (currentTrack === null) playTrack(MUSIC.length-1);
+  else playTrack((currentTrack - 1 + MUSIC.length) % MUSIC.length);
+}
+function closePlayer() {
+  pauseTrack();
+  document.getElementById('nowPlayingBar').classList.remove('active');
+}
+function seekTrack(e, i) {
+  if (currentTrack !== i) return;
+  const bar = e.currentTarget;
+  const pct = e.offsetX / bar.offsetWidth * 100;
+  progressPercent = pct;
+}
+
+// ============================================================
+// TIMELINE
+// ============================================================
+function renderTimeline() {
+  const el = document.getElementById('timelineEl');
+  el.innerHTML = TIMELINE_DATA.map((t, i) => `
+    <div class="timeline-item" data-i="${i}">
+      <div class="timeline-left">
+        ${i%2===0 ? `
+          <div class="timeline-winner">${t.winner}</div>
+          <div class="timeline-country" style="margin-bottom:0.5rem">${t.final}</div>
+          <p class="timeline-fact">${t.fact}</p>
+        ` : `<div class="timeline-country" style="color:var(--muted)">Host: ${t.host}</div>`}
+      </div>
+      <div class="timeline-center">
+        <div class="timeline-dot">${t.year===2026?'🚀':'🏆'}</div>
+      </div>
+      <div class="timeline-right">
+        <div class="timeline-year">${t.year}</div>
+        ${i%2===0 ? `<div class="timeline-country">Host: ${t.host}</div>` : `
+          <div class="timeline-winner">${t.winner}</div>
+          <div class="timeline-country" style="margin-bottom:0.5rem">${t.final}</div>
+          <p class="timeline-fact">${t.fact}</p>
+        `}
+      </div>
+    </div>`).join('');
+  
+  // Intersection observer for scroll animation
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.2});
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+}
+renderTimeline();
+
+// ============================================================
+// FAN ZONE
+// ============================================================
+function renderFanZone() {
+  const grid = document.getElementById('fanzoneGrid');
+  const colors = ['rgba(255,215,0,0.08)','rgba(200,16,46,0.06)','rgba(0,48,135,0.08)','rgba(0,154,68,0.06)'];
+  grid.innerHTML = FANZONE_ITEMS.map((item, i) => `
+    <div class="fanzone-card" style="border-top:3px solid ${['var(--gold)','#C8102E','#003087','var(--green)','var(--gold)','#C8102E','#003087','var(--green)'][i]}">
+      <div class="fanzone-icon">${item.icon}</div>
+      <div class="fanzone-title">${item.title}</div>
+      <p class="fanzone-body">${item.body}</p>
+    </div>`).join('');
+}
+renderFanZone();
+
+// ============================================================
+// PREDICTIONS
+// ============================================================
+let leaderboard = [
+  {name:"⚡ Diego_MX", pts:180},
+  {name:"🦁 LionHeart92", pts:165},
+  {name:"⭐ Samba_Fan", pts:155},
+  {name:"🎯 PrecisionPick", pts:140},
+  {name:"🌟 FootballKing", pts:125},
+];
+
+function renderLeaderboard() {
+  const el = document.getElementById('leaderboardList');
+  el.innerHTML = leaderboard.sort((a,b)=>b.pts-a.pts).slice(0,5).map((r,i) => `
+    <div class="lb-row">
+      <div class="lb-rank ${i===0?'gold-rank':''}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+      <div class="lb-user">${r.name}</div>
+      <div class="lb-points">${r.pts} pts</div>
+    </div>`).join('');
+}
+renderLeaderboard();
+
+function submitPrediction() {
+  const home = parseInt(document.getElementById('scoreHome').value)||0;
+  const away = parseInt(document.getElementById('scoreAway').value)||0;
+  const pts = home === 2 && away === 1 ? 30 : 10;
+  leaderboard.push({name:"📱 You", pts:pts});
+  renderLeaderboard();
+  launchConfetti();
+  const btn = document.querySelector('.predict-btn');
+  btn.textContent = `✅ Prediction Submitted! +${pts} pts`;
+  btn.style.background = 'linear-gradient(135deg, #009A44, #00CC55)';
+  setTimeout(() => {
+    btn.textContent = '⚽ SUBMIT PREDICTION';
+    btn.style.background = 'linear-gradient(135deg, #FFD700, #FF8C00)';
+  }, 3000);
+}
+
+// ============================================================
+// CONFETTI
+// ============================================================
+function launchConfetti() {
+  const container = document.getElementById('confetti');
+  const colors = ['#FFD700','#FF8C00','#C8102E','#003087','#009A44','#ffffff','#ff6b9d'];
+  for(let i=0;i<60;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${4+Math.random()*8}px;height:${4+Math.random()*8}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      animation-duration:${2+Math.random()*2}s;
+      animation-delay:${Math.random()*0.5}s;
+    `;
+    container.appendChild(p);
+    setTimeout(() => p.remove(), 4000);
+  }
+}
+
+// ============================================================
+// DARK/LIGHT MODE
+// ============================================================
+function toggleMode() {
+  document.body.classList.toggle('light-mode');
+  const btn = document.querySelector('.mode-btn');
+  btn.textContent = document.body.classList.contains('light-mode') ? '🌙 Dark' : '☀️ Light';
+}
+
+// ============================================================
+// NAV SCROLL EFFECT
+// ============================================================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY > 50 ? 'rgba(10,10,15,0.98)' : 'rgba(10,10,15,0.9)';
+});
+
+// ============================================================
+// PARALLAX HERO BG
+// ============================================================
+window.addEventListener('scroll', () => {
+  const heroYear = document.getElementById('heroYearBg');
+  if (heroYear) {
+    heroYear.style.transform = `translate(-50%, calc(-50% + ${window.scrollY * 0.3}px))`;
+    heroYear.style.opacity = Math.max(0, 1 - window.scrollY / 400);
+  }
+});
+
+// Keyboard nav for carousel
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') moveCarousel(-1);
+  if (e.key === 'ArrowRight') moveCarousel(1);
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
